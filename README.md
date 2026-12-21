@@ -1,4 +1,3 @@
-# My Short Resume
+# hristo2612.github.io (deploy branch)
 
-<h2>You can check it out <a href="https://hristo2612.github.io">HERE</a></h2>
-
+Published static files served by GitHub Pages from `/docs`. Source lives on `master`.

@@ -1,0 +1,372 @@
+@font-face {
+  font-family: Newsreader;
+  src: url("assets/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  --paper: #faf9f5;
+  --ink: #1d241f;
+  --body: #40433e;
+  --green: #245c4b;
+  --rule: #cecec3;
+  --gutter: clamp(1.375rem, 5vw, 4rem);
+  --space: clamp(3rem, 5vw, 4.5rem);
+}
+
+body {
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  color: var(--body);
+  background: var(--paper);
+  font: 400 1.0625rem/1.58 "DM Sans", sans-serif;
+  letter-spacing: -0.012em;
+}
+
+h1, h2, h3, p, ol {
+  margin: 0;
+}
+
+h1, h3 {
+  color: var(--ink);
+  font: 490 1.625rem/1.12 Newsreader, Georgia, serif;
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  font-size: clamp(3.125rem, 6.1vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.044em;
+  word-spacing: 0.035em;
+  font-weight: 440;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  color: var(--green);
+  font: 700 0.8125rem/1.4 "DM Sans", sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h2::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--rule);
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover, a:focus-visible {
+  color: var(--green);
+  text-decoration-line: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 5px;
+}
+
+.out, nav, nav a, footer a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.out::after {
+  content: "";
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.32em;
+  background: url("assets/arrow.svg") center / contain no-repeat;
+}
+
+header, footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.75rem 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 520;
+}
+
+header {
+  border-bottom: 1px solid var(--rule);
+}
+
+.monogram {
+  color-scheme: light;
+  width: 2.75rem;
+  height: auto;
+}
+
+nav {
+  gap: 2rem;
+}
+
+nav a, footer a {
+  min-height: 2.75rem;
+  min-width: 1.5rem;
+  justify-content: center;
+}
+
+.mail {
+  gap: 0.5rem;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 2.25rem;
+  align-items: center;
+  margin: calc(var(--space) + 0.75rem) 0 var(--space);
+  font-size: 1.125rem;
+}
+
+.role {
+  margin: 0.5rem 0 1.25rem;
+  color: var(--green);
+  font-weight: 550;
+}
+
+.role span {
+  white-space: nowrap;
+}
+
+.role span::before {
+  content: "·";
+  margin: 0 0.55em 0 0.3em;
+}
+
+.sofia {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: grayscale(1) contrast(1.09);
+}
+
+section + section {
+  margin-top: var(--space);
+}
+
+.companies {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 5rem;
+}
+
+.companies h3 {
+  font-size: 2.25rem;
+  margin-bottom: 0.8rem;
+}
+
+h3 .out {
+  vertical-align: middle;
+}
+
+h3 .out::after {
+  font-size: 0.66em;
+  margin: -0.22em 0 0 0.45em;
+}
+
+h3 img {
+  margin-right: 0.4em;
+  margin-bottom: 0.16em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.companies article {
+  display: flex;
+  flex-direction: column;
+}
+
+.companies p:last-child {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.9375rem;
+  color: var(--green);
+  font-weight: 500;
+}
+
+p + p {
+  margin-top: 0.85rem;
+}
+
+.projects article, .timeline li {
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  gap: 1.5rem;
+}
+
+.projects article + article {
+  margin-top: 1.5rem;
+  border-top: 1px solid #e1e1d8;
+  padding-top: 1.5rem;
+}
+
+.projects p a, .missing a {
+  color: var(--green);
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+}
+
+.timeline li {
+  grid-template-columns: 24% 1fr 1.1fr;
+}
+
+.timeline li + li {
+  margin-top: 0.9rem;
+}
+
+.timeline span {
+  color: #60645e;
+  font-variant-numeric: tabular-nums;
+}
+
+footer {
+  margin-top: var(--space);
+  border-top: 1px solid var(--rule);
+}
+
+footer span {
+  margin-left: 0.4em;
+}
+
+.missing {
+  margin: 15vh 0;
+}
+
+.missing h1 {
+  margin: 2.5rem 0 1rem;
+}
+
+@media (max-width: 62rem) {
+  .intro {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .intro, .timeline {
+    font-size: 1rem;
+  }
+
+  .companies {
+    column-gap: 3rem;
+  }
+
+  .timeline li {
+    grid-template-columns: 20% 1fr 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  body {
+    max-width: 34rem;
+    font-size: 1rem;
+  }
+
+  header, footer {
+    font-size: 0.875rem;
+    padding: 0.875rem 0;
+  }
+
+  .monogram {
+    width: 2.125rem;
+  }
+
+  nav {
+    gap: clamp(0.75rem, 4vw, 1.5rem);
+  }
+
+  .intro, .companies, .projects article, .timeline li {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    margin: 3.125rem 0 2.5rem;
+    gap: 1.75rem;
+  }
+
+  h1 {
+    font-size: clamp(2.625rem, 13.5vw, 4rem);
+  }
+
+  .role {
+    font-size: clamp(0.9rem, 3.8vw, 1.0625rem);
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-size: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .companies {
+    gap: 2.25rem;
+  }
+
+  .companies h3 {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  h3 img {
+    width: 2.25rem;
+    height: auto;
+  }
+
+  .projects article {
+    gap: 0.5rem;
+  }
+
+  .timeline li {
+    gap: 0.1rem;
+  }
+
+  .timeline li + li {
+    margin-top: 1.375rem;
+  }
+
+  .timeline span {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .role span {
+    display: block;
+  }
+
+  .role span::before, nav .out::after {
+    display: none;
+  }
+}
